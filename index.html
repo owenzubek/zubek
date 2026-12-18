@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zubek</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
   :root{
     --paper:#FFFFFF;
@@ -10,9 +10,9 @@
     --ink-soft:#5B5646;
     --red:#C4371E;
     --line: rgba(21,19,14,0.14);
-    --font-display:'Archivo', Helvetica, Arial, sans-serif;
-    --font-body:'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --font-mono:'IBM Plex Mono', 'SFMono-Regular', Consolas, Menlo, monospace;
+    --font-display:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-body:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-mono:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   }
   *{box-sizing:border-box;}
   html{ scroll-behavior:smooth; }
@@ -52,7 +52,7 @@
   .btn-primary:hover{ background:var(--red); border-color:var(--red); }
 
   /* ================= HERO ================= */
-  #hero{ position:relative; height:100vh; min-height:560px; overflow:hidden; background:var(--ink); }
+  #hero{ position:relative; height:calc(100vh - 164px); height:calc(100svh - 164px); min-height:440px; overflow:hidden; background:var(--ink); }
   #hero video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   #hero::after{
     content:""; position:absolute; inset:0; z-index:1;
@@ -62,8 +62,13 @@
   .site-nav{
     position:fixed; top:0; left:0; right:0; z-index:100;
     display:flex; justify-content:space-between; align-items:center; padding:18px 26px;
-    background:linear-gradient(180deg, rgba(21,19,14,.5) 0%, rgba(21,19,14,0) 100%);
     pointer-events:none;
+  }
+  .site-nav::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:200px; z-index:-1; pointer-events:none;
+    background:linear-gradient(180deg,
+      rgba(21,19,14,.88) 0%, rgba(21,19,14,.80) 15%, rgba(21,19,14,.66) 30%, rgba(21,19,14,.48) 45%,
+      rgba(21,19,14,.30) 60%, rgba(21,19,14,.16) 74%, rgba(21,19,14,.06) 87%, rgba(21,19,14,0) 100%);
   }
   .site-nav > *{ pointer-events:auto; }
   .nav-links{ display:flex; gap:24px; }
@@ -111,11 +116,11 @@
     will-change:transform;
   }
   .coin-face img{
-    position:absolute; inset:0; width:100%; height:100%; object-fit:contain; user-select:none;
+    position:absolute; width:189.2%; max-width:none; left:-46.7%; top:-68.8%; user-select:none;
   }
 
   .hero-cta{
-    position:absolute; left:50%; bottom:40px; z-index:3; transform:translateX(-50%);
+    white-space:nowrap; position:absolute; left:50%; bottom:40px; z-index:3; transform:translateX(-50%);
     font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase;
     color:var(--paper); text-decoration:none; background:rgba(21,19,14,.08);
     border:1px solid rgba(232,227,214,.55); padding:14px 30px;
@@ -230,9 +235,6 @@
   .about-bio{ font-size:17px; line-height:1.65; max-width:64ch; }
   .about-bio + .about-bio{ margin-top:16px; color:var(--ink-soft); font-size:15px; }
   .meta-table{ border-top:1px solid var(--line); max-width:560px; margin-left:auto; margin-right:auto; }
-  .clients-section{
-    margin-top:56px; border-top:1px solid var(--line); padding-top:40px; padding-bottom:56px;
-  }
   .client-logos{
     display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:28px;
   }
@@ -251,8 +253,24 @@
   .client-logos img.darker{ filter:grayscale(1) contrast(1.8) brightness(.5) opacity(1); }
   .client-logos img[alt="Nosotros Industries"],
   .client-logos img[alt="Cordelia"]{ max-height:52px; }
+  .client-logos img[alt="Market Garden Brewery"],
+  .client-logos img[alt="Bone Thugs-n-Harmony"],
   .client-logos img[alt="Sparks of Giving"],
   .client-logos img[alt="The Crew Has It Podcast"]{ max-height:58px; }
+  .trust-strip{ padding:18px 20px 4px; text-align:center; }
+  #work{ scroll-margin-top:64px; }
+  #work .filters{ padding-top:38px; padding-bottom:18px; }
+  .trust-strip .client-logos{ margin:24px auto 0; max-width:1080px; gap:4px 8px; }
+  .trust-strip .client-logos .logo-cell{ flex:0 0 calc(16.666% - 8px); height:72px; padding:6px; min-width:0; }
+  .trust-strip .client-logos img{ max-height:44px; }
+  .trust-strip .client-logos img[alt="Bone Thugs-n-Harmony"]{ max-height:60px; }
+  .trust-strip .client-logos img[alt="DTLR"]{ max-height:32px; }
+  .trust-strip .client-logos img[alt="Market Garden Brewery"]{ max-height:64px; }
+  @media (max-width:720px){
+    #hero{ height:calc(100vh - 216px); height:calc(100svh - 216px); }
+    .trust-strip{ padding-left:12px; padding-right:12px; }
+    .trust-strip .client-logos .logo-cell{ flex-basis:calc(33.333% - 8px); }
+  }
   .contact-ribbon{
     background:var(--ink); color:var(--paper); border-top:3px solid var(--red);
     padding:clamp(64px,10vw,110px) 24px; text-align:center;
@@ -287,11 +305,80 @@
   .site-footer .social a{ text-decoration:none; }
   .site-footer .social a:hover{ color:var(--red); }
   .site-footer .legal{ margin-top:16px; font-family:var(--font-mono); font-size:10px; letter-spacing:.05em; color:var(--ink-soft); }
+
+  /* ================= TYPE SYSTEM (one family, sentence case) ================= */
+  body{ -webkit-font-smoothing:antialiased; letter-spacing:-.01em; }
+  h1, h2, h3, .contact-title{ font-weight:600; text-transform:none; letter-spacing:-.015em; line-height:1.07; }
+  .eyebrow, .contact-eyebrow{ font-size:17px; font-weight:600; text-transform:none; letter-spacing:-.01em; }
+  .nav-links a, .nav-links a.cta, .hero-cta, .contact-btn, .btn{ font-size:14px; font-weight:500; text-transform:none; letter-spacing:-.005em; }
+  .nav-links a.cta{ font-weight:600; }
+  .contact-btn{ font-size:17px; }
+  .chip{ font-size:14px; text-transform:capitalize; letter-spacing:-.005em; }
+  .chip.active{ font-weight:600; }
+  .feed-client{ font-size:17px; font-weight:600; text-transform:none; letter-spacing:-.015em; line-height:1.25; }
+  .feed-meta{ font-size:14px; }
+  .about-bio, .contact-sub{ font-size:17px; line-height:1.47; letter-spacing:-.01em; }
+  .meta-row{ font-size:14px; }
+  .meta-row span:first-child{ text-transform:capitalize; letter-spacing:-.005em; font-weight:600; }
+  .contact-email, .contact-ig{ font-size:14px; letter-spacing:-.005em; }
+  .site-footer .legal, .gallery-counter{ font-size:12px; letter-spacing:0; }
+
+  /* ================= LIGHT / DARK ================= */
+  .theme-toggle{ display:inline-flex; align-items:center; justify-content:center; color:#fff; padding:6px; margin:-8px 0; transition:color .2s ease; }
+  .theme-toggle:hover{ color:var(--red); }
+  .theme-toggle svg{ width:20px; height:20px; }
+  .theme-toggle .icon-moon{ display:none; }
+  html[data-theme="dark"] .theme-toggle .icon-sun{ display:none; }
+  html[data-theme="dark"] .theme-toggle .icon-moon{ display:block; }
+  @media (max-width:720px){ .theme-toggle{ margin:10px 20px 14px; align-self:flex-start; } .theme-toggle svg{ width:24px; height:24px; } }
+  html[data-theme="dark"]{ color-scheme:dark; --ink-soft:#A8A294; --line:rgba(232,227,214,.16); }
+  html[data-theme="dark"] body{ background:#0E0D0A; color:#EDEAE0; }
+  html[data-theme="dark"] .chip.active{ color:#fff; }
+  html[data-theme="dark"] .trust-strip .client-logos img{ filter:brightness(0) invert(1) opacity(.82); }
+  html[data-theme="dark"] .trust-strip .client-logos img[alt="Bacardi"]{ filter:grayscale(1) invert(1) contrast(1.2) opacity(.85); }
+  html[data-theme="dark"] .feed-meta{ color:#9a9486; }
+  html[data-theme="dark"] .photo-frame{ background:#1b1914; }
+  html[data-theme="dark"] .contact-ribbon{ background:#1b1914; }
+  @media (max-width:720px){
+    .about-top, .about-top > *{ min-width:0; }
+    .meta-row{ gap:12px; padding-left:20px; padding-right:20px; }
+    .meta-row span:first-child{ flex:0 0 96px; }
+    .meta-row span:last-child{ flex:1 1 0; min-width:0; }
+  }
+  /* ================= FULL-SCREEN PHONE MENU ================= */
+  @media (max-width:720px){
+    .site-nav .coin, .site-nav .menu-btn{ position:relative; z-index:2; }
+    .menu-btn span{ transition:transform .2s ease, opacity .2s ease; }
+    .menu-btn[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+    .menu-btn[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+    .site-nav .nav-links{
+      position:fixed; top:0; left:0; right:0; bottom:auto; height:100vh; height:100dvh; z-index:1;
+      display:flex; flex-direction:column; gap:10px; padding:92px 16px 18px; box-sizing:border-box; overflow-y:auto;
+      background:rgba(21,19,14,.72); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:0;
+      transform:none; opacity:0; visibility:hidden; pointer-events:none;
+      transition:opacity .22s ease, visibility 0s linear .22s;
+    }
+    .site-nav .nav-links.open{ opacity:1; visibility:visible; pointer-events:auto; transition:opacity .18s ease; }
+    .site-nav .nav-links a{
+      flex:1 0 76px; display:flex; align-items:center; gap:14px; padding:0 24px;
+      font-size:32px; font-weight:600; letter-spacing:-.02em; color:#fff;
+      background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.12); border-radius:16px;
+    }
+    .site-nav .nav-links a .n{ font-size:14px; font-weight:500; }
+    .site-nav .nav-links a.cta{ background:var(--red); border-color:var(--red); color:#fff; }
+    .site-nav .nav-links a:active{ background:rgba(255,255,255,.2); }
+    .site-nav .nav-links a.cta:active{ background:#a32d19; }
+    .site-nav .theme-toggle{ align-self:center; margin:6px 0 0; padding:10px; flex:none; }
+    html.menu-open, html.menu-open body{ overflow:hidden; }
+    @media (prefers-reduced-motion:reduce){ .site-nav .nav-links, .site-nav .nav-links.open{ transition:none; } }
+  }
 </style>
+<script>try{ if(localStorage.getItem('theme')==='dark') document.documentElement.dataset.theme='dark'; }catch(e){}</script>
 
 <!-- ============ PERSISTENT NAV ============ -->
 <nav class="site-nav">
-  <div class="coin"><div class="coin-face"><img class="logo-img" src="media/logo.png" alt="Zubek Films"></div></div>
+  <div class="coin"><div class="coin-face"><img class="logo-img" src="media/logo-zubek.webp" alt="Zubek"></div></div>
   <button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleNav()">
     <span></span><span></span><span></span>
   </button>
@@ -300,6 +387,7 @@
     <a href="#work"><span class="n">02.</span>Work</a>
     <a href="#about"><span class="n">03.</span>About</a>
     <a href="#contact" class="cta">Start a Project</a>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode" onclick="toggleTheme()"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
   </div>
 </nav>
 
@@ -324,8 +412,21 @@
   <a href="#contact" class="hero-cta">Start a Project</a>
 </section>
 
+<!-- ============ TRUSTED BY ============ -->
+<div class="trust-strip">
+  <p class="eyebrow">Trusted by</p>
+  <div class="client-logos">
+      <div class="logo-cell"><img src="media/clients/brooks-running.png" alt="Brooks Running"></div>
+      <div class="logo-cell"><img src="media/clients/bacardi.png" alt="Bacardi"></div>
+      <div class="logo-cell"><img src="media/clients/bone-thugs.png" alt="Bone Thugs-n-Harmony"></div>
+      <div class="logo-cell"><img src="media/clients/trippie-redd.png" alt="Trippie Redd"></div>
+      <div class="logo-cell"><img src="media/clients/dtlr.png" alt="DTLR"></div>
+      <div class="logo-cell"><img src="media/clients/gudtaste.png" alt="Güdtaste"></div>
+  </div>
+</div>
+
 <!-- ============ WORK ============ -->
-<section id="work" style="padding-top:90px;">
+<section id="work">
   <div class="filters" id="filters"></div>
   <div class="wrap-wide">
     <div class="work-grid" id="feed"></div>
@@ -342,7 +443,7 @@
         <p class="about-bio" style="margin-top:16px; padding:0 12px;">Zubek Films is a Cleveland-based commercial production company specializing in branded short films, documentaries, and cinematic music videos. Led by director and FAA Part 107 remote pilot Owen Zubek — whose work spans partnerships with Brooks Running and Güdtaste — the studio delivers a lean, agile workflow from concept to completion. You work directly with a team that plans productions, operates the camera on set, and cuts the final edit.</p>
 
         <div class="meta-table" style="margin-top:40px;">
-          <div class="meta-row"><span>based</span><span>Cleveland, Ohio (41.4993°N, 81.6944°W)</span></div>
+          <div class="meta-row"><span>based</span><span>Cleveland, Ohio</span></div>
           <div class="meta-row"><span>credential</span><span>FAA Part 107 Remote Pilot Certificate</span></div>
           <div class="meta-row"><span>availability</span><span>Nationwide travel</span></div>
           <div class="meta-row"><span>crew</span><span>Direction · cinematography · edit, in-house</span></div>
@@ -351,35 +452,9 @@
     </div>
   </div>
 
-  <div class="wrap-wide clients-section">
-    <p class="eyebrow" style="text-align:center;">Our clients</p>
-    <div class="client-logos">
-          <div class="logo-cell"><img src="media/clients/brooks-running.png" alt="Brooks Running"></div>
-          <div class="logo-cell"><img src="media/clients/beverage-distributors.png" alt="Beverage Distributors, Cleveland"></div>
-          <div class="logo-cell"><img src="media/clients/dtlr.png" alt="DTLR"></div>
-          <div class="logo-cell"><img src="media/clients/energi-studios.webp" alt="Energi Studios"></div>
-          <div class="logo-cell"><img src="media/clients/nosotros-industries.png" alt="Nosotros Industries"></div>
-          <div class="logo-cell"><img src="media/clients/rooted-dental.png" alt="Rooted Dental Studio"></div>
-          <div class="logo-cell"><img src="media/clients/soulspace.svg" alt="SoulSpace"></div>
-          <div class="logo-cell"><img src="media/clients/crew-has-it.png" alt="The Crew Has It Podcast"></div>
-          <div class="logo-cell"><img class="invert" src="media/clients/vinny-taylor.avif" alt="Vinny Taylor"></div>
-          <div class="logo-cell"><img class="darker" src="media/clients/vital-chiropractic.avif" alt="Vital Chiropractic"></div>
-          <div class="logo-cell"><img src="media/clients/nuiq-wellness.png" alt="NuIQ Wellness Lounge and Med Spa"></div>
-          <div class="logo-cell"><img src="media/clients/tonehouse-coffee.png" alt="ToneHouse Coffee"></div>
-          <div class="logo-cell"><img src="media/clients/gudtaste.png" alt="Güdtaste"></div>
-          <div class="logo-cell"><img src="media/clients/trippie-redd.png" alt="Trippie Redd"></div>
-          <div class="logo-cell"><img class="darker" src="media/clients/westpark-properties.png" alt="WestPark Properties"></div>
-          <div class="logo-cell"><img src="media/clients/8point-interiors.avif" alt="8Point Interiors"></div>
-          <div class="logo-cell"><img class="invert" src="media/clients/cordelia.png" alt="Cordelia"></div>
-          <div class="logo-cell"><img class="invert" src="media/clients/sparks-of-giving.png" alt="Sparks of Giving"></div>
-          <div class="logo-cell"><img class="invert" src="media/clients/arhaus.png" alt="Arhaus"></div>
-          <div class="logo-cell"><img src="media/clients/bacardi.png" alt="Bacardi"></div>
-        </div>
-  </div>
-
   <div id="contact" class="contact-ribbon">
     <p class="contact-eyebrow">Let's work together</p>
-    <h2 class="contact-title">Start a project</h2>
+    <h2 class="contact-title">Start a project.</h2>
     <p class="contact-sub">Have a brand film, music video, or campaign in mind? Tell me about it — I reply to every email.</p>
     <a class="contact-btn" href="mailto:owenzubek@gmail.com?subject=Start%20a%20project">Email me &rarr;</a>
     <p class="contact-email">or write directly: <a href="mailto:owenzubek@gmail.com">owenzubek@gmail.com</a></p>
@@ -389,7 +464,7 @@
 
 <!-- ============ CONTACT ============ -->
 <footer class="site-footer">
-  <div class="legal">ZUBEK | ALL RIGHTS RESERVED 2026 | LOCATION: CLEVELAND, OH / 41.4993° N, 81.6944° W</div>
+  <div class="legal">Zubek | &copy; 2021 | Cleveland, OH | <span id="localTime" style="font-variant-numeric:tabular-nums;">–</span></div>
 </footer>
 
 <script>
@@ -546,31 +621,65 @@
     if(e.key === 'ArrowLeft') navGallery(-1);
     if(e.key === 'ArrowRight') navGallery(1);
   });
-  function toggleNav(){
-    const nav = document.getElementById('navLinks');
-    const btn = document.querySelector('.menu-btn');
-    const open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const localTimeFmt = new Intl.DateTimeFormat('en-US', { hour:'numeric', minute:'2-digit', second:'2-digit', timeZoneName:'short' });
+  function tickLocalTime(){ document.getElementById('localTime').textContent = localTimeFmt.format(new Date()); }
+  tickLocalTime();
+  setInterval(tickLocalTime, 1000);
+
+  function syncThemeButton(){
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const btn = document.querySelector('.theme-toggle');
+    const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
   }
-  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
-    document.getElementById('navLinks').classList.remove('open');
-    document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
+  function toggleTheme(){
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem('theme', next); }catch(e){}
+    syncThemeButton();
+  }
+  syncThemeButton();
+
+  function setNav(open){
+    document.getElementById('navLinks').classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+    const btn = document.querySelector('.menu-btn');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  function toggleNav(){
+    setNav(!document.getElementById('navLinks').classList.contains('open'));
+  }
+  const phoneMenu = window.matchMedia('(max-width:720px)');
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', e => {
+    setNav(false);
+    if(!phoneMenu.matches || e.defaultPrevented) return;
+    const target = document.querySelector(a.getAttribute('href'));
+    if(!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior:'instant', block:'start' });
+    history.replaceState(null, '', a.getAttribute('href'));
   }));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') setNav(false); });
+  phoneMenu.addEventListener('change', () => setNav(false));
 
   const coinEl = document.querySelector('.coin');
   const coinFace = document.querySelector('.coin-face');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (coinEl && !prefersReducedMotion) {
-    coinEl.addEventListener('mousemove', (e) => {
+    const tiltCoin = (e) => {
       const rect = coinEl.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
       const rotY = nx * 60;
       const rotX = -ny * 60;
       coinFace.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-    });
-    coinEl.addEventListener('mouseleave', () => {
-      coinFace.style.transform = 'rotateX(0deg) rotateY(0deg)';
-    });
+    };
+    const resetCoin = () => { coinFace.style.transform = 'rotateX(0deg) rotateY(0deg)'; };
+    coinEl.addEventListener('pointerdown', tiltCoin);
+    coinEl.addEventListener('pointermove', tiltCoin);
+    coinEl.addEventListener('pointerleave', resetCoin);
+    coinEl.addEventListener('pointercancel', resetCoin);
   }
 </script>
