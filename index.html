@@ -382,6 +382,8 @@
   .portrait .portrait-frame{ height:auto; aspect-ratio:900/1026; }
   .portrait figcaption{ margin-top:10px; font-size:13px; color:var(--ink-soft); text-align:center; }
   @media (max-width:720px){ .portrait{ width:100%; max-width:280px; justify-self:center; } }
+  /* Tablet widths: the section has no side padding of its own, so keep the bio off the screen edges. */
+  @media (min-width:721px) and (max-width:1079px){ .about-top{ padding:0 40px; } .about-top > *{ min-width:0; } .meta-row span:last-child{ flex:0 1 340px; min-width:0; } }
 </style>
 <script>try{ if(localStorage.getItem('theme')==='dark') document.documentElement.dataset.theme='dark'; }catch(e){}</script>
 
