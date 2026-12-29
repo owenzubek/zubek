@@ -419,7 +419,7 @@
 
 <!-- ============ HERO ============ -->
 <section id="hero">
-  <video autoplay muted loop playsinline preload="auto" disablePictureInPicture disableRemotePlayback src="media/hero.mp4"></video>
+  <video autoplay muted loop playsinline preload="auto" disablePictureInPicture disableRemotePlayback src="media/hero.mp4?v=2"></video>
   <a href="/contact/" class="hero-cta">Start a Project</a>
 </section>
 
@@ -484,13 +484,13 @@
 <script>
 
   // Display order by file number: portraits spread among the other subjects, ending with the MGK / Peralta series
-  const GALLERY_ORDER = [87,86,88,5,12,8,9,89,34,55,93,41,11,22,24,90,50,37,29,35,94,2,92,13,32,15,18,31,10,96,4,20,61,16,7,14,51,17,53,54,56,91,57,59,43,60,62,84,95,23,26,27,30,48,44,19,28,42,47,49,46,85,1,25,33,6,21,38,36,3,64,65,66,68,69,70,71,72,73,74,75,76,77,78,79,80,81];
+  const GALLERY_ORDER = [86,88,5,12,8,9,89,34,55,93,41,11,22,24,50,37,29,35,94,2,92,13,32,15,18,31,10,4,20,61,16,7,14,51,17,53,54,56,57,59,43,60,62,84,95,23,26,27,30,48,44,19,28,42,47,49,46,85,1,25,33,6,21,38,36,3,64,65,66,68,69,70,71,72,73,74,75,76,77,78,79,80,81];
   const GALLERY = GALLERY_ORDER.map(num => {
     const n = String(num).padStart(2,'0');
     return { thumb:`media/gallery/thumb/gallery-${n}.jpg`, full:`media/gallery/full/gallery-${n}.jpg` };
   });
   let galleryIndex = 0;
-  const PHOTO_RATIOS = [0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.734,0.8,1.25,0.8,0.8,0.8,0.8,0.8,0.8,1.25,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,2.041,1.616,0.8,0.8,0.8,2.123,0.8,0.8,0.657,1.779,1.25,0.8,0.8,0.8,0.8,0.8,0.8,0.8,1.203,0.701,1.737,0.8,1.619,1.779,1.5,0.8,1.5,1.5,1.911,1.5,1.5,0.8,0.562,1.751,1.779,0.8,1.5,0.8,0.8,1.779,0.8,0.8,0.8,0.8,0.667,0.849,0.8,0.667,0.8,1.554,1.607,0.667,0.8,0.8,0.8,0.8,0.8,0.8,1.007,0.667];
+  const PHOTO_RATIOS = [0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.734,0.8,1.25,0.8,0.8,0.8,0.8,0.8,1.25,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,2.041,1.616,0.8,0.8,2.123,0.8,0.8,0.657,1.779,1.25,0.8,0.8,0.8,0.8,0.8,0.8,1.203,0.701,1.737,0.8,1.619,1.779,1.5,0.8,1.5,1.5,1.911,1.5,1.5,0.8,0.562,1.751,1.779,0.8,1.5,0.8,0.8,1.779,0.8,0.8,0.8,0.8,0.667,0.849,0.8,0.667,0.8,1.554,1.607,0.667,0.8,0.8,0.8,0.8,0.8,0.8,1.007,0.667];
 
   const PROJECTS = [
     {client:"Denzel Ward", title:"Union Home Mortgage Campaign", location:"The James Douglas Studio, Cleveland, OH", tag:"branded", year:"2021", youtube:"wwcwJFIEa8w"},
@@ -594,7 +594,7 @@
   renderFilters();
   renderFeed('all');
 
-  const REEL_YT_ID = 'Y2CTkzqEmSQ';
+  const REEL_YT_ID = 'v5-JOGcO2_o';
   function openVideo(id, e){
     if(e) e.preventDefault();
     const overlay = document.getElementById('reelOverlay');
