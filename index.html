@@ -500,7 +500,7 @@
     {client:"Trippie Redd", title:"Pray 4 Us — Official Music Video", location:"Cleveland, OH", tag:"music videos", year:"2018", youtube:"RC_10yqP8dE"},
     {client:"Trippie Redd", title:"1716 Osage — Official Music Video", location:"", tag:"music videos", year:"2023", youtube:"IKlgk0gF_fE"},
     {client:"Bay State 150", title:"Official Documentary", location:"Ohio", tag:"documentary", year:"2020", youtube:"hgCk-uwjS5A"},
-    {client:"Zubek", title:"Aerial Cinematography Reel", location:"", tag:"aerial", year:"", youtube:"MpxidA6VBwE", thumb:"https://i.ytimg.com/vi/MpxidA6VBwE/maxresdefault.jpg"},
+    {client:"Zubek", title:"Aerial Cinematography Reel", location:"", tag:"aerial", year:"", youtube:"MpxidA6VBwE", thumb:"https://i.ytimg.com/vi/MpxidA6VBwE/maxresdefault.jpg", hideFromAll:true},
     {client:"J Roc Development", title:"Electric Gardens — Match Day 2024", location:"Tremont, OH", tag:"branded", year:"2024", youtube:"5F1PzVEy37U"},
     {client:"Double 9 Beer", title:"Bone Thugs-n-Harmony Official Trailer", location:"", tag:"branded", year:"2026", youtube:"DkMMTxm4MSY"},
     {client:"Cat Calabrese & DJ London Bridges", title:"Turbulence — Official Music Video", location:"", tag:"music videos", year:"", youtube:"qhV2sxE7ZHc"},
@@ -553,7 +553,7 @@
 
   function renderFeed(filter){
     const el = document.getElementById('feed');
-    const items = filter === 'all' ? PROJECTS : ALL_ITEMS.filter(p => p.tag === filter);
+    const items = filter === 'all' ? PROJECTS.filter(p => !p.hideFromAll) : ALL_ITEMS.filter(p => p.tag === filter);
     el.classList.toggle('photo-mode', filter === 'photography');
     el.innerHTML = items.map(feedItemHTML).join('');
     if(filter === 'photography') layoutPhotoRows();
