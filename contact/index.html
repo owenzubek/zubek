@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start a project | Zubek</title>
+<title>Start a project | Zubek Films</title>
+<meta name="description" content="A Cleveland-based commercial production company specializing in branded short films, documentaries, and cinematic music videos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Start a project | Zubek Films">
+<meta property="og:description" content="A Cleveland-based commercial production company specializing in branded short films, documentaries, and cinematic music videos.">
+<meta property="og:url" content="https://zubek-tawny.vercel.app/contact/">
+<meta property="og:image" content="https://zubek-tawny.vercel.app/media/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <script>try{ if(localStorage.getItem('theme')==='dark') document.documentElement.dataset.theme='dark'; }catch(e){}</script>
 <style>
@@ -104,6 +113,7 @@
       const res = await fetch(FORM_ENDPOINT, { method:'POST', body:new URLSearchParams(d) });
       if(!(await res.json()).ok) throw new Error('rejected');
       form.reset();
+      if(window.zubekTrack) window.zubekTrack('form', 'Inquiry sent');
       statusEl.textContent = "Thanks, it's sent. I'll be in touch soon.";
     }catch(err){
       statusEl.innerHTML = 'That didn’t send. <a href="">Email it instead</a>.';
@@ -118,5 +128,6 @@
     try{ localStorage.setItem('theme', next); }catch(e){}
   });
 </script>
+<script src="/track.js" defer></script>
 </body>
 </html>
