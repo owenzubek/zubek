@@ -141,11 +141,15 @@
   body.reel-open{ overflow:hidden; }
   .reel-overlay{
     position:fixed; inset:0; z-index:500; background:#000;
-    opacity:0; visibility:hidden; transition:opacity .25s ease;
+    opacity:0; visibility:hidden; transition:opacity .25s ease, visibility 0s linear .25s;
+    touch-action:none;
   }
-  .reel-overlay.open{ opacity:1; visibility:visible; }
-  .reel-overlay .reel-frame{ width:100%; height:100%; }
-  .reel-overlay .reel-frame iframe{ width:100%; height:100%; border:0; display:block; }
+  .reel-overlay.open{ opacity:1; visibility:visible; transition:opacity .25s ease; }
+  .reel-stage, .reel-overlay .reel-frame{ width:100%; height:100%; }
+  .reel-stage{ transition:transform .2s ease; }
+  .reel-overlay .reel-frame iframe{ width:100%; height:100%; border:0; display:block; opacity:0; transition:opacity .35s ease; }
+  .reel-overlay .reel-frame.ready iframe{ opacity:1; }
+  .reel-caption{ display:none; }
   .reel-close{
     position:absolute; top:22px; right:22px; z-index:10;
     width:44px; height:44px; border-radius:50%;
@@ -159,11 +163,18 @@
   /* ================= GALLERY ================= */
   .gallery-overlay{
     position:fixed; inset:0; z-index:500; background:rgba(10,9,7,.96);
-    opacity:0; visibility:hidden; transition:opacity .25s ease;
-    display:flex; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden; transition:opacity .25s ease, visibility 0s linear .25s;
   }
-  .gallery-overlay.open{ opacity:1; visibility:visible; }
-  .gallery-overlay img{ max-width:90vw; max-height:86vh; object-fit:contain; user-select:none; }
+  .gallery-overlay.open{ opacity:1; visibility:visible; transition:opacity .25s ease; }
+  /* Swipeable strip: one photo per screen, snapping into place. */
+  .gallery-track{
+    position:absolute; inset:0; display:flex; overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type:x mandatory; overscroll-behavior:contain; touch-action:pan-x pinch-zoom;
+    scrollbar-width:none;
+  }
+  .gallery-track::-webkit-scrollbar{ display:none; }
+  .gallery-slide{ flex:0 0 100%; height:100%; box-sizing:border-box; padding:7vh 5vw; scroll-snap-align:center; scroll-snap-stop:always; }
+  .gallery-slide img{ display:block; width:100%; height:100%; object-fit:contain; user-select:none; -webkit-user-select:none; transition:transform .2s ease; }
   .gallery-close{
     position:absolute; top:22px; right:22px; z-index:10; width:44px; height:44px; border-radius:50%;
     border:1px solid rgba(232,227,214,.4); background:rgba(21,19,14,.4);
@@ -392,6 +403,31 @@
   .portrait figcaption{ margin-top:10px; font-size:13px; color:var(--ink-soft); text-align:center; }
   @media (max-width:720px){ .portrait{ width:100%; max-width:280px; justify-self:center; } }
   /* YouTube's aerial reel thumbnail has black bars (74px of 720, top and bottom); zoom past them. */
+  /* ================= phones and touch screens ================= */
+  .yt-frame, .photo-frame{ -webkit-tap-highlight-color:transparent; }
+  @media (hover:none){
+    .photo-frame:hover img{ transform:none; }
+    .feed-item:hover .feed-client{ color:inherit; }
+    .yt-frame, .photo-frame{ transition:opacity .15s ease; }
+    .yt-frame:active, .photo-frame:active{ opacity:.82; }
+  }
+  @media (hover:none), (max-width:720px){ .gallery-nav{ display:none; } }
+  @media (max-width:720px){
+    .gallery-slide{ padding:76px 0 64px; }
+    /* A small play badge in the corner, so it stays off faces. */
+    .yt-play{
+      inset:auto auto 10px 10px; margin:0; width:32px; height:32px; border:0; border-radius:50%;
+      background:rgba(0,0,0,.42); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); filter:none;
+    }
+    .yt-play::after{
+      content:""; position:absolute; left:12px; top:10px;
+      border-style:solid; border-width:6px 0 6px 10px; border-color:transparent transparent transparent #fff;
+    }
+    /* Player: a centred 16:9 frame with the thumbnail showing until the video is ready. */
+    .reel-stage{ display:flex; flex-direction:column; justify-content:center; }
+    .reel-overlay .reel-frame{ height:auto; aspect-ratio:16/9; background:var(--poster, none) center / cover no-repeat; }
+    .reel-caption{ display:block; margin:18px 0 0; padding:0 24px; text-align:center; font-size:14px; line-height:1.4; color:rgba(232,227,214,.72); }
+  }
   .yt-frame[data-yt="MpxidA6VBwE"]{ overflow:hidden; }
   .yt-frame[data-yt="MpxidA6VBwE"] img{ transform:scale(1.27); }
   /* Tablet widths: the section has no side padding of its own, so keep the bio off the screen edges. */
@@ -417,15 +453,18 @@
 <!-- ============ VIDEO OVERLAY ============ -->
 <div class="reel-overlay" id="reelOverlay">
   <button class="reel-close" aria-label="Close video" onclick="closeVideo()">&times;</button>
-  <div class="reel-frame"></div>
+  <div class="reel-stage">
+    <div class="reel-frame"></div>
+    <p class="reel-caption"></p>
+  </div>
 </div>
 
 <!-- ============ GALLERY LIGHTBOX ============ -->
 <div class="gallery-overlay" id="galleryOverlay">
+  <div class="gallery-track" id="galleryTrack"></div>
   <button class="gallery-close" aria-label="Close photo" onclick="closeGallery()">&times;</button>
   <button class="gallery-nav prev" aria-label="Previous photo" onclick="navGallery(-1)">&#8249;</button>
   <button class="gallery-nav next" aria-label="Next photo" onclick="navGallery(1)">&#8250;</button>
-  <img id="galleryImg" src="" alt="">
   <div class="gallery-counter" id="galleryCounter"></div>
 </div>
 
@@ -611,8 +650,16 @@
   function openVideo(id, e){
     if(e) e.preventDefault();
     const overlay = document.getElementById('reelOverlay');
-    overlay.querySelector('.reel-frame').innerHTML =
-      `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=0&modestbranding=1&iv_load_policy=3" title="Video" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    const frame = overlay.querySelector('.reel-frame');
+    const project = PROJECTS.find(p => p.youtube === id);
+    const poster = !project ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
+      : (project.thumb || `media/work-thumbs/${id}.jpg`);
+    frame.classList.remove('ready');
+    frame.style.setProperty('--poster', `url("${new URL(poster, location.href).href}")`);
+    frame.innerHTML =
+      `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&modestbranding=1&iv_load_policy=3" title="Video" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    frame.firstElementChild.addEventListener('load', () => frame.classList.add('ready'));
+    overlay.querySelector('.reel-caption').textContent = project ? `${project.client} | ${project.title}` : '';
     overlay.classList.add('open');
     document.body.classList.add('reel-open');
   }
@@ -624,24 +671,94 @@
   }
   document.addEventListener('keydown', e => { if(e.key === 'Escape') closeVideo(); });
 
-  function updateGalleryImg(){
-    document.getElementById('galleryImg').src = GALLERY[galleryIndex].full;
+  const galleryOverlay = document.getElementById('galleryOverlay');
+  const galleryTrack = document.getElementById('galleryTrack');
+  let galleryTarget = null; // set while an arrow press is still scrolling
+
+  // Only the photo on screen and two either side are loaded; each shows its thumbnail until the full file arrives.
+  function loadSlides(){
+    for(let i = galleryIndex - 2; i <= galleryIndex + 2; i++){
+      const img = galleryTrack.children[i]?.firstElementChild;
+      if(!img || img.getAttribute('src')) continue;
+      img.src = GALLERY[i].thumb;
+      const full = new Image();
+      full.onload = () => { img.src = full.src; };
+      full.src = GALLERY[i].full;
+    }
     document.getElementById('galleryCounter').textContent = `${galleryIndex+1} / ${GALLERY.length}`;
   }
   function openGallery(i){
+    if(!galleryTrack.children.length){
+      galleryTrack.innerHTML = GALLERY.map((g,n) => `<div class="gallery-slide"><img alt="Photo ${n+1}" draggable="false"></div>`).join('');
+    }
     galleryIndex = i;
-    updateGalleryImg();
-    document.getElementById('galleryOverlay').classList.add('open');
+    galleryTarget = null;
+    loadSlides();
+    galleryOverlay.classList.add('open');
     document.body.classList.add('reel-open');
+    galleryTrack.scrollTo({ left: i * galleryTrack.clientWidth, behavior:'instant' });
   }
   function closeGallery(){
-    document.getElementById('galleryOverlay').classList.remove('open');
+    galleryOverlay.classList.remove('open');
     document.body.classList.remove('reel-open');
   }
   function navGallery(delta){
-    galleryIndex = (galleryIndex + delta + GALLERY.length) % GALLERY.length;
-    updateGalleryImg();
+    const next = (galleryIndex + delta + GALLERY.length) % GALLERY.length;
+    const glide = Math.abs(next - galleryIndex) === 1 && !prefersReducedMotion;
+    galleryIndex = next;
+    galleryTarget = glide ? next : null;
+    loadSlides();
+    galleryTrack.scrollTo({ left: next * galleryTrack.clientWidth, behavior: glide ? 'smooth' : 'instant' });
   }
+  galleryTrack.addEventListener('scroll', () => {
+    const at = galleryTrack.scrollLeft / galleryTrack.clientWidth;
+    const i = Math.round(at);
+    if(galleryTarget !== null){
+      if(Math.abs(at - galleryTarget) < .01) galleryTarget = null;
+      return;
+    }
+    if(i !== galleryIndex && GALLERY[i]){ galleryIndex = i; loadSlides(); }
+  }, { passive:true });
+  ['touchstart','wheel'].forEach(type => galleryTrack.addEventListener(type, () => { galleryTarget = null; }, { passive:true }));
+  window.addEventListener('resize', () => {
+    if(galleryOverlay.classList.contains('open')) galleryTrack.scrollTo({ left: galleryIndex * galleryTrack.clientWidth, behavior:'instant' });
+  });
+
+  // Pull down to dismiss, on touch screens.
+  function swipeDownToClose(overlay, moving, close){
+    let x = 0, y = 0, dy = 0, axis = '', el = null;
+    overlay.addEventListener('touchstart', e => {
+      const zoomed = (window.visualViewport?.scale || 1) > 1.01;
+      axis = e.touches.length === 1 && !zoomed ? '?' : '';
+      x = e.touches[0].clientX; y = e.touches[0].clientY; dy = 0;
+    }, { passive:true });
+    overlay.addEventListener('touchmove', e => {
+      if(!axis || e.touches.length > 1) return;
+      const mx = e.touches[0].clientX - x, my = e.touches[0].clientY - y;
+      if(axis === '?'){
+        if(Math.hypot(mx, my) < 8) return;
+        axis = my > Math.abs(mx) ? 'down' : 'side';
+        if(axis === 'down'){ el = moving(); el.style.transition = 'none'; }
+      }
+      if(axis !== 'down') return;
+      dy = Math.max(0, my);
+      el.style.transform = `translateY(${dy}px)`;
+      overlay.style.opacity = Math.max(.4, 1 - dy / 500);
+    }, { passive:true });
+    const end = () => {
+      if(axis === 'down'){
+        const moved = el;
+        const reset = () => { moved.style.transition = ''; moved.style.transform = ''; };
+        if(dy > 90){ close(); setTimeout(reset, 260); } else reset();
+        overlay.style.opacity = '';
+      }
+      axis = '';
+    };
+    overlay.addEventListener('touchend', end);
+    overlay.addEventListener('touchcancel', end);
+  }
+  swipeDownToClose(galleryOverlay, () => galleryTrack.children[galleryIndex].firstElementChild, closeGallery);
+  swipeDownToClose(document.getElementById('reelOverlay'), () => document.querySelector('.reel-stage'), closeVideo);
   document.addEventListener('keydown', e => {
     if(!document.getElementById('galleryOverlay').classList.contains('open')) return;
     if(e.key === 'Escape') closeGallery();
