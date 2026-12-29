@@ -20,12 +20,10 @@
   function track(type, label){
     const data = { kind:'event', type, label: label || '', page, device, visit, source:'' };
     if(type === 'view'){
-      let from = params.get('utm_source') || '';
-      try{
-        const host = document.referrer && new URL(document.referrer).hostname;
-        if(!from && host && host !== location.hostname) from = host;
-      }catch(e){}
-      data.source = from || 'Direct';
+      let host = '';
+      try{ host = document.referrer ? new URL(document.referrer).hostname : ''; }catch(e){}
+      // Moving between our own pages is not a new source.
+      data.source = params.get('utm_source') || (host === location.hostname ? '' : host || 'Direct');
     }
     // Local previews only print the event, so testing never adds rows.
     if(/^(localhost|127\.|\[::1\])/.test(location.hostname)){ console.log('[track]', type, data.label); return; }
