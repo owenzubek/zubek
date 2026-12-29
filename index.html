@@ -382,6 +382,9 @@
   .portrait .portrait-frame{ height:auto; aspect-ratio:900/1026; }
   .portrait figcaption{ margin-top:10px; font-size:13px; color:var(--ink-soft); text-align:center; }
   @media (max-width:720px){ .portrait{ width:100%; max-width:280px; justify-self:center; } }
+  /* YouTube's aerial reel thumbnail has black bars (74px of 720, top and bottom); zoom past them. */
+  .yt-frame[data-yt="MpxidA6VBwE"]{ overflow:hidden; }
+  .yt-frame[data-yt="MpxidA6VBwE"] img{ transform:scale(1.27); }
   /* Tablet widths: the section has no side padding of its own, so keep the bio off the screen edges. */
   @media (min-width:721px) and (max-width:1079px){ .about-top{ padding:0 40px; } .about-top > *{ min-width:0; } .meta-row span:last-child{ flex:0 1 340px; min-width:0; } }
 </style>
@@ -497,7 +500,8 @@
     {client:"Trippie Redd", title:"Pray 4 Us — Official Music Video", location:"Cleveland, OH", tag:"music videos", year:"2018", youtube:"RC_10yqP8dE"},
     {client:"Trippie Redd", title:"1716 Osage — Official Music Video", location:"", tag:"music videos", year:"2023", youtube:"IKlgk0gF_fE"},
     {client:"Bay State 150", title:"Official Documentary", location:"Ohio", tag:"documentary", year:"2020", youtube:"hgCk-uwjS5A"},
-    {client:"J Roc Development", title:"Electric Gardens — Match Day 2024", location:"Tremont, OH", tag:"aerial", year:"2024", youtube:"5F1PzVEy37U"},
+    {client:"Zubek", title:"Aerial Cinematography Reel", location:"", tag:"aerial", year:"", youtube:"MpxidA6VBwE", thumb:"https://i.ytimg.com/vi/MpxidA6VBwE/maxresdefault.jpg"},
+    {client:"J Roc Development", title:"Electric Gardens — Match Day 2024", location:"Tremont, OH", tag:"branded", year:"2024", youtube:"5F1PzVEy37U"},
     {client:"Double 9 Beer", title:"Bone Thugs-n-Harmony Official Trailer", location:"", tag:"branded", year:"2026", youtube:"DkMMTxm4MSY"},
     {client:"Cat Calabrese & DJ London Bridges", title:"Turbulence — Official Music Video", location:"", tag:"music videos", year:"", youtube:"qhV2sxE7ZHc"},
     {client:"E-V", title:"Live From Terminal Tower", location:"Cleveland, OH", tag:"music videos", year:"", youtube:"AKdqWpAwDec"},
@@ -529,7 +533,7 @@
       </video>`;
     } else if(p.youtube){
       frame = `<div class="feed-frame yt-frame" data-yt="${p.youtube}" onclick="openVideo('${p.youtube}')">
-        <img src="media/work-thumbs/${p.youtube}.jpg" alt="">
+        <img src="${p.thumb || 'media/work-thumbs/' + p.youtube + '.jpg'}" alt="">
         <span class="yt-play" aria-hidden="true"></span>
       </div>`;
     } else {
